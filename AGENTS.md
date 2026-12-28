@@ -142,18 +142,20 @@ When the user says they are at an event:
 ## 11. Git
 
 - Work on a branch named after the person, for example `jesus`, never after the change. Do not commit directly on `main`.
-- Merge into `main`, push or rewrite pushed history only when the user asks.
+- Merge into `main` only when the user asks. Never force-push or rewrite pushed history unless the user asks.
 - Never commit secrets, logs or build output.
 
-### Automatic commits
+### Automatic commits and pushes
 
-- Commit locally without being asked when a significant piece of work is finished: a new feature, subsystem or command, a relevant fix, or another medium or large change.
+- Commit without being asked when a significant piece of work is finished: a new feature, subsystem or command, a relevant fix, or another medium or large change.
 - Do not commit small edits on their own, such as renaming a motor, adjusting a constant or fixing a typo. Leave them for the next significant commit.
 - Before committing, the build and tests must pass if code changed. Include only files from that work, never unrelated changes that were already there. If on `main`, switch to the person's branch first.
 - Use a clear message that says what was added or changed.
-- Then tell the user once, briefly: what was committed, and that they can push it, undo it or make it bigger. If they do not answer, keep working and do not bring it up again until they do.
-- **Undo:** if it was not pushed, `git reset --soft HEAD~1` keeps the work; if it was pushed, use `git revert`. Never delete the work itself unless the user asks for that.
-- **Make it bigger:** if it was not pushed, amend it when the extra work is done; if it was pushed, add another commit.
+- Right after the commit, push it to the person's own branch, so the work is not lost if the laptop fails. Never push to `main` or to another person's branch this way.
+- If the push fails, keep the commit and explain why. Never force it.
+- Always tell the user, once and briefly: what was committed, that it was pushed and to which branch, and that they can keep it, undo it or make it bigger. If they do not answer, keep working and do not bring it up again until they do.
+- **Undo:** use `git revert` and push. If the user wants to keep working on the change, leave it in the files uncommitted. If the commit was never pushed, `git reset --soft HEAD~1` is enough.
+- **Make it bigger:** add another commit when the extra work is done.
 
 ### Merges and the programming log
 
