@@ -141,10 +141,29 @@ When the user says they are at an event:
 
 ## 11. Git
 
-- Commit, push or rewrite history only when the user asks.
-- Work on a branch named after the person, for example `jesus`, never after the change. Do not work directly on `main`.
-- Merge into `main` only when Jesús asks for it.
+- Work on a branch named after the person, for example `jesus`, never after the change. Do not commit directly on `main`.
+- Merge into `main`, push or rewrite pushed history only when the user asks.
 - Never commit secrets, logs or build output.
+
+### Automatic commits
+
+- Commit locally without being asked when a significant piece of work is finished: a new feature, subsystem or command, a relevant fix, or another medium or large change.
+- Do not commit small edits on their own, such as renaming a motor, adjusting a constant or fixing a typo. Leave them for the next significant commit.
+- Before committing, the build and tests must pass if code changed. Include only files from that work, never unrelated changes that were already there. If on `main`, switch to the person's branch first.
+- Use a clear message that says what was added or changed.
+- Then tell the user once, briefly: what was committed, and that they can push it, undo it or make it bigger. If they do not answer, keep working and do not bring it up again until they do.
+- **Undo:** if it was not pushed, `git reset --soft HEAD~1` keeps the work; if it was pushed, use `git revert`. Never delete the work itself unless the user asks for that.
+- **Make it bigger:** if it was not pushed, amend it when the extra work is done; if it was pushed, add another commit.
+
+### Merges and the programming log
+
+- Every merge into `main` is a significant change to the robot. If the user asks to merge something small, say so and suggest joining it with more work; if they still want it, do it without a log entry.
+- Before merging, bring in `origin/main`, then add the entry to `docs/bitacora/` on the person's branch, so the change and its documentation reach `main` together.
+- Use `docs/bitacora/PLANTILLA.md`, one page per day (`YYYY-MM-DD.md`), and add a linked row to the index in `docs/bitacora/README.md`. Several changes on one day share the page. Remove the "no entries yet" line with the first entry.
+- Write it in Spanish, in plain words: what was done, why, what was achieved, how it was tested and what comes next. Read the diff and commits instead of relying on memory, and ask the user for the reason if it is not clear.
+- Never invent results or fill a day without real work. State what was not tested.
+- Changes only to documentation or agent rules do not need an entry.
+- This is the team's documentation. The local `bitacoras/` folder is different: it only helps an agent resume a conversation.
 
 ## Done means
 

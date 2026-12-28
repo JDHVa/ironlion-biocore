@@ -35,4 +35,6 @@ git push
 
 Después abre un pull request en GitHub y avísame para revisarlo juntos.
 
+Cada merge a `main` debe ser un cambio grande y llevar su entrada en la [bitácora](docs/bitacora/README.md): qué se hizo, por qué, qué se logró y qué sigue.
+
 En `PENDIENTES.md` está en qué vamos y en `INICIALIZACION.md` cómo preparar tu computadora.
