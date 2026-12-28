@@ -188,3 +188,6 @@ compile_commands.json
 
 # Word lock files
 ~$*
+
+# Local session logs
+/bitacoras/

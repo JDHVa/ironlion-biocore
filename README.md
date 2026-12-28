@@ -6,12 +6,23 @@ Este es el repositorio del código de nuestro equipo, Iron Lion 4977, para la te
 
 **Por favor, avísame antes de empezar** (Jesús, [JDHVa](https://github.com/JDHVa)). Así sabemos quién está haciendo qué y no chocamos con los cambios de otra persona.
 
-**Trabaja siempre en una branch, nunca directo en `main`.** Si algo sale mal, `main` sigue funcionando.
+**Trabaja siempre en tu branch, nunca directo en `main`.** La branch lleva **tu nombre**, no el del cambio, para saber quién trabajó en qué. Si algo sale mal, `main` sigue funcionando.
+
+La primera vez, crea tu branch (cambia `ana` por tu nombre):
 
 ```bash
 git switch main
 git pull
-git switch -c nombre-de-tu-cambio
+git switch -c ana
+git push -u origin ana
+```
+
+Cada vez que vayas a trabajar, trae primero lo nuevo de `main`:
+
+```bash
+git switch ana
+git pull
+git merge origin/main
 ```
 
 Cuando termines:
@@ -19,7 +30,9 @@ Cuando termines:
 ```bash
 git add .
 git commit -m "Explica qué cambiaste"
-git push -u origin nombre-de-tu-cambio
+git push
 ```
 
 Después abre un pull request en GitHub y avísame para revisarlo juntos.
+
+En `PENDIENTES.md` está en qué vamos y en `INICIALIZACION.md` cómo preparar tu computadora.

@@ -2,7 +2,7 @@
 
 What the team wants the robot to achieve in autonomous, with candidate approaches.
 
-**How to read this file:** `What` is the goal and is what matters. `How` is a starting idea; replace it if a better approach reaches the same goal. Everything will be revisited once the game is known. This is not an implementation spec: hardware values live in `hardware.md`, verified APIs in `wpilib-2027.md`, rules in `../AGENTS.md`, and shared TeleOp features in `teleop-goals.md`. The Spanish team version is `../Autonomo_Iron_Lion_4977_Ideas.docx`.
+**How to read this file:** `What` is the goal and is what matters. `How` is a starting idea; replace it if a better approach reaches the same goal. Everything will be revisited once the game is known. This is not an implementation spec: hardware values live in `hardware.md`, verified APIs in `wpilib-2027.md`, rules in `../AGENTS.md`, and shared TeleOp features in `teleop-goals.md`. The Spanish team version is `word/Autonomo_Iron_Lion_4977_Ideas.docx`.
 
 ## Core intent
 

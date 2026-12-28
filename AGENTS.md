@@ -126,7 +126,7 @@ Agents start without this conversation. Include:
 .\gradlew run
 ```
 
-- Gradle needs `JAVA_HOME` set to a Java 25 JDK. On this laptop, until WPILib 2027 is installed: `D:\frc-stats-local\jdk-25`.
+- Gradle needs `JAVA_HOME` set to a Java 25 JDK. WPILib 2027 installs one at `C:\Users\Public\wpilib\2027\jdk\25`.
 - `run` starts the simulation, opens windows and keeps running. Stop it when you finish.
 - Test logic that can be tested without hardware: state machines, conversions, limits, failure paths.
 - Simulation does not prove that the real robot works. Say which checks still need the robot.
@@ -142,6 +142,8 @@ When the user says they are at an event:
 ## 11. Git
 
 - Commit, push or rewrite history only when the user asks.
+- Work on a branch named after the person, for example `jesus`, never after the change. Do not work directly on `main`.
+- Merge into `main` only when Jesús asks for it.
 - Never commit secrets, logs or build output.
 
 ## Done means
